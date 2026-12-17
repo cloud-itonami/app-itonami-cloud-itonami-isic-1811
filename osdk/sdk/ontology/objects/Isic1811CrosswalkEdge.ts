@@ -1,10 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PressStation } from './PressStation.js';
-import type { ColorProfile } from './ColorProfile.js';
-import type { QualityInspection } from './QualityInspection.js';
-import type { FinishingOrder } from './FinishingOrder.js';
+import type { Isic1811ConceptNode } from './Isic1811ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,36 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PrintRun {
+export namespace Isic1811CrosswalkEdge {
   export type PropertyKeys =
-    | 'completedAt'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'inkCoveragePercent'
-    | 'runCode'
-    | 'startedAt'
-    | 'substrateType'
-    | 'totalSheets'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly colorProfiles: ColorProfile.ObjectSet;
-    readonly finishingOrders: FinishingOrder.ObjectSet;
-    readonly pressStations: PressStation.ObjectSet;
-    readonly qualityInspections: QualityInspection.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic1811ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,15 +58,15 @@ export namespace PrintRun {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -81,33 +82,33 @@ export namespace PrintRun {
     /**
      *   property status: active
      *
-     *   display name: 'InkCoveragePercent'
+     *   display name: 'MappingRelation'
      */
-    readonly inkCoveragePercent: $PropType['double'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly runCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubstrateType'
+     *   display name: 'TargetConceptCode'
      */
-    readonly substrateType: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalSheets'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly totalSheets: $PropType['integer'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,35 +124,35 @@ export namespace PrintRun {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PrintRun, PrintRun.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1811CrosswalkEdge, Isic1811CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PrintRun.Props = keyof PrintRun.Props,
-  > = $Osdk.Instance<PrintRun, OPTIONS, K>;
+    K extends keyof Isic1811CrosswalkEdge.Props = keyof Isic1811CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic1811CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PrintRun.Props = keyof PrintRun.Props,
+    K extends keyof Isic1811CrosswalkEdge.Props = keyof Isic1811CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PrintRun extends $ObjectTypeDefinition {
+export interface Isic1811CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PrintRun';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic1811CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PrintRun.ObjectSet;
-    props: PrintRun.Props;
-    linksType: PrintRun.Links;
-    strictProps: PrintRun.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'PrintRun';
-    description: 'A single press-production run on a registered press, tracking substrate, ink coverage, run duration, and quality disposition.';
-    displayName: 'Print Run';
+    objectSet: Isic1811CrosswalkEdge.ObjectSet;
+    props: Isic1811CrosswalkEdge.Props;
+    linksType: Isic1811CrosswalkEdge.Links;
+    strictProps: Isic1811CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic1811CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-1811 concepts to external registries.';
+    displayName: 'ISIC-1811 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -159,27 +160,30 @@ export interface PrintRun extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      colorProfiles: $ObjectMetadata.Link<ColorProfile, true>;
-      finishingOrders: $ObjectMetadata.Link<FinishingOrder, true>;
-      pressStations: $ObjectMetadata.Link<PressStation, true>;
-      qualityInspections: $ObjectMetadata.Link<QualityInspection, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic1811ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,15 +193,15 @@ export interface PrintRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,33 +217,33 @@ export interface PrintRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InkCoveragePercent'
+       *   display name: 'MappingRelation'
        */
-      inkCoveragePercent: $PropertyDef<'double', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunCode'
+       *   display name: 'OntologyVerificationState'
        */
-      runCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubstrateType'
+       *   display name: 'TargetConceptCode'
        */
-      substrateType: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalSheets'
+       *   display name: 'TargetSchemeCode'
        */
-      totalSheets: $PropertyDef<'integer', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -253,21 +257,21 @@ export interface PrintRun extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.PrintRun';
+    rid: 'ri.Isic1811CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PrintRun = {
+export const Isic1811CrosswalkEdge = {
   type: 'object',
-  apiName: 'PrintRun',
+  apiName: 'Isic1811CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PrintRun',
+    rid: 'ri.Isic1811CrosswalkEdge',
   },
-} satisfies PrintRun & { internalDoNotUseMetadata: { rid: string } } as PrintRun;
+} satisfies Isic1811CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic1811CrosswalkEdge;

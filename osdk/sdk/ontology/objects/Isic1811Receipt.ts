@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PrintRun } from './PrintRun.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Isic1811SchemeEntry } from './Isic1811SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PressStation {
+export namespace Isic1811Receipt {
   export type PropertyKeys =
-    | 'colorCertified'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastCalibrationAt'
-    | 'operatingHours'
-    | 'pressType'
-    | 'roboticsFeedEnabled'
-    | 'stationCode'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly auditLedgerEntries: AuditLedgerEntry.ObjectSet;
-    readonly printRuns: $SingleLinkAccessor<PrintRun>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic1811SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ColorCertified'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly colorCertified: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,12 +58,6 @@ export namespace PressStation {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -77,33 +70,39 @@ export namespace PressStation {
     /**
      *   property status: active
      *
-     *   display name: 'LastCalibrationAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastCalibrationAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperatingHours'
+     *   display name: 'ReceiptId'
      */
-    readonly operatingHours: $PropType['integer'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'PressType'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly pressType: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RoboticsFeedEnabled'
+     *   display name: 'RootCid'
      */
-    readonly roboticsFeedEnabled: $PropType['boolean'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StationCode'
+     *   display name: 'SchemeEntryId'
      */
-    readonly stationCode: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace PressStation {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PressStation, PressStation.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1811Receipt, Isic1811Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PressStation.Props = keyof PressStation.Props,
-  > = $Osdk.Instance<PressStation, OPTIONS, K>;
+    K extends keyof Isic1811Receipt.Props = keyof Isic1811Receipt.Props,
+  > = $Osdk.Instance<Isic1811Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PressStation.Props = keyof PressStation.Props,
+    K extends keyof Isic1811Receipt.Props = keyof Isic1811Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PressStation extends $ObjectTypeDefinition {
+export interface Isic1811Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PressStation';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic1811Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PressStation.ObjectSet;
-    props: PressStation.Props;
-    linksType: PressStation.Links;
-    strictProps: PressStation.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'PressStation';
-    description: 'A physical printing press or finishing/binding unit registered in the shop, with color-certification status and robotics-feed capability.';
-    displayName: 'Press Station';
+    objectSet: Isic1811Receipt.ObjectSet;
+    props: Isic1811Receipt.Props;
+    linksType: Isic1811Receipt.Links;
+    strictProps: Isic1811Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic1811Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-1811.';
+    displayName: 'ISIC-1811 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,24 @@ export interface PressStation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      auditLedgerEntries: $ObjectMetadata.Link<AuditLedgerEntry, true>;
-      printRuns: $ObjectMetadata.Link<PrintRun, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic1811SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ColorCertified'
+       *   display name: 'CanonicalTargetId'
        */
-      colorCertified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,12 +193,6 @@ export interface PressStation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -207,33 +205,39 @@ export interface PressStation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastCalibrationAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastCalibrationAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatingHours'
+       *   display name: 'ReceiptId'
        */
-      operatingHours: $PropertyDef<'integer', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PressType'
+       *   display name: 'RepositoryAnchorId'
        */
-      pressType: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RoboticsFeedEnabled'
+       *   display name: 'RootCid'
        */
-      roboticsFeedEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StationCode'
+       *   display name: 'SchemeEntryId'
        */
-      stationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface PressStation extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.PressStation';
+    rid: 'ri.Isic1811Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PressStation = {
+export const Isic1811Receipt = {
   type: 'object',
-  apiName: 'PressStation',
+  apiName: 'Isic1811Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PressStation',
+    rid: 'ri.Isic1811Receipt',
   },
-} satisfies PressStation & { internalDoNotUseMetadata: { rid: string } } as PressStation;
+} satisfies Isic1811Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic1811Receipt;
